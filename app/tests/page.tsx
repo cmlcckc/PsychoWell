@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { Progress } from "@/components/ui/progress"
-import { Brain, Clock, TrendingUp, Heart, Moon, Lightbulb, Target } from "lucide-react"
+import { Brain, Clock, TrendingUp, Heart, Moon, Lightbulb, Target, ArrowLeft } from "lucide-react"
 import Link from "next/link"
 
 export default function TestsPage() {
@@ -130,57 +130,52 @@ export default function TestsPage() {
   const completionPercentage = (completedTests / totalTests) * 100
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
+    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50">
       {/* Header */}
-      <header className="bg-white shadow-sm border-b">
+      <header className="bg-white/80 backdrop-blur-sm shadow-sm border-b border-purple-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center h-16">
             <div className="flex items-center space-x-2">
               <Link href="/" className="flex items-center space-x-2">
-                <Brain className="h-8 w-8 text-blue-600" />
-                <h1 className="text-2xl font-bold text-gray-900">PsychWell</h1>
+                <div className="p-2 bg-gradient-to-r from-blue-500 to-purple-600 rounded-lg">
+                  <Brain className="h-6 w-6 text-white" />
+                </div>
+                <h1 className="text-2xl font-bold bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">
+                  PsychWell
+                </h1>
               </Link>
             </div>
-            <nav className="hidden md:flex space-x-8">
-              <Link href="/profile" className="text-gray-600 hover:text-blue-600 transition-colors">
-                Profile
-              </Link>
-              <Link href="/tests" className="text-blue-600 font-medium">
-                Tests
-              </Link>
-              <Link href="/learn" className="text-gray-600 hover:text-blue-600 transition-colors">
-                Learn
-              </Link>
-              <Link href="/recommendations" className="text-gray-600 hover:text-blue-600 transition-colors">
-                Recommendations
-              </Link>
-              <Link href="/analytics" className="text-gray-600 hover:text-blue-600 transition-colors">
-                Analytics
-              </Link>
-            </nav>
+            <Link href="/">
+              <Button variant="outline" size="sm" className="border-purple-200 text-purple-600 hover:bg-purple-50">
+                <ArrowLeft className="h-4 w-4 mr-2" />
+                Back to Home
+              </Button>
+            </Link>
           </div>
         </div>
       </header>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Page Header */}
-        <div className="mb-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">Psychological Assessments</h2>
-          <p className="text-gray-600">
+        <div className="mb-8 text-center">
+          <h2 className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-2">
+            Psychological Assessments
+          </h2>
+          <p className="text-gray-600 text-lg">
             Discover insights about your mental health and cognitive abilities through scientifically-backed
             assessments.
           </p>
         </div>
 
         {/* Progress Overview */}
-        <Card className="mb-8">
-          <CardHeader>
-            <CardTitle className="flex items-center space-x-2">
+        <Card className="mb-8 border-green-200 shadow-lg">
+          <CardHeader className="bg-gradient-to-r from-green-50 to-blue-50">
+            <CardTitle className="flex items-center space-x-2 text-green-700">
               <TrendingUp className="h-5 w-5 text-green-600" />
               <span>Your Progress</span>
             </CardTitle>
           </CardHeader>
-          <CardContent>
+          <CardContent className="p-6">
             <div className="grid md:grid-cols-3 gap-6">
               <div>
                 <div className="flex items-center justify-between mb-2">
@@ -189,15 +184,15 @@ export default function TestsPage() {
                     {completedTests}/{totalTests}
                   </span>
                 </div>
-                <Progress value={completionPercentage} className="h-2" />
+                <Progress value={completionPercentage} className="h-3" />
               </div>
               <div className="flex items-center space-x-4">
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-blue-600">{completedTests}</div>
+                  <div className="text-3xl font-bold text-blue-600">{completedTests}</div>
                   <div className="text-sm text-gray-600">Completed</div>
                 </div>
                 <div className="text-center">
-                  <div className="text-2xl font-bold text-orange-600">{totalTests - completedTests}</div>
+                  <div className="text-3xl font-bold text-orange-600">{totalTests - completedTests}</div>
                   <div className="text-sm text-gray-600">Remaining</div>
                 </div>
               </div>
@@ -232,7 +227,7 @@ export default function TestsPage() {
         {/* Tests Grid */}
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
           {filteredTests.map((test) => (
-            <Card key={test.id} className="hover:shadow-lg transition-shadow">
+            <Card key={test.id} className="hover:shadow-lg transition-shadow border-gray-200">
               <CardHeader>
                 <div className={`w-12 h-12 ${test.bgColor} rounded-lg flex items-center justify-center mb-3`}>
                   <test.icon className={`h-6 w-6 ${test.color}`} />
@@ -261,7 +256,7 @@ export default function TestsPage() {
                   </div>
 
                   {test.completed && (
-                    <div className="p-3 bg-green-50 rounded-lg">
+                    <div className="p-3 bg-green-50 rounded-lg border border-green-200">
                       <div className="flex items-center justify-between">
                         <span className="text-sm text-green-800">Last Score:</span>
                         <span className="font-medium text-green-800">{test.lastScore}/100</span>
@@ -270,7 +265,9 @@ export default function TestsPage() {
                   )}
 
                   <Link href={`/tests/${test.id}`}>
-                    <Button className="w-full">{test.completed ? "Retake Test" : "Start Test"}</Button>
+                    <Button className="w-full bg-gradient-to-r from-blue-500 to-purple-600 hover:from-blue-600 hover:to-purple-700">
+                      {test.completed ? "Retake Test" : "Start Test"}
+                    </Button>
                   </Link>
                 </div>
               </CardContent>

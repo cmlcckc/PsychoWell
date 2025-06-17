@@ -44,36 +44,36 @@ export default function AnalyticsPage() {
   ]
 
   const testScoresData = [
-    { test: "Stres", score: 65, category: "Orta" },
-    { test: "Kaygı", score: 45, category: "Düşük" },
-    { test: "Mutluluk", score: 78, category: "Yüksek" },
-    { test: "Uyku", score: 60, category: "Orta" },
-    { test: "Duygusal Zeka", score: 82, category: "Yüksek" },
+    { test: "Stress", score: 65, category: "Medium" },
+    { test: "Anxiety", score: 45, category: "Low" },
+    { test: "Happiness", score: 78, category: "High" },
+    { test: "Sleep", score: 60, category: "Medium" },
+    { test: "Emotional Intelligence", score: 82, category: "High" },
   ]
 
   const activityData = [
-    { name: "Tamamlanan Testler", value: 12, color: "#3B82F6" },
-    { name: "Öğrenme Modülleri", value: 8, color: "#10B981" },
-    { name: "Puanlanan Kitaplar", value: 8, color: "#F59E0B" },
-    { name: "İzlenen Filmler", value: 15, color: "#8B5CF6" },
+    { name: "Completed Tests", value: 12, color: "#3B82F6" },
+    { name: "Learning Modules", value: 8, color: "#10B981" },
+    { name: "Rated Books", value: 8, color: "#F59E0B" },
+    { name: "Watched Movies", value: 15, color: "#8B5CF6" },
   ]
 
   const radarData = [
-    { subject: "Duygusal Zeka", A: 82, fullMark: 100 },
-    { subject: "Stres Yönetimi", A: 65, fullMark: 100 },
-    { subject: "Sosyal Beceriler", A: 75, fullMark: 100 },
-    { subject: "Öz Farkındalık", A: 88, fullMark: 100 },
-    { subject: "Dayanıklılık", A: 70, fullMark: 100 },
-    { subject: "Farkındalık", A: 85, fullMark: 100 },
+    { subject: "Emotional Intelligence", A: 82, fullMark: 100 },
+    { subject: "Stress Management", A: 65, fullMark: 100 },
+    { subject: "Social Skills", A: 75, fullMark: 100 },
+    { subject: "Self Awareness", A: 88, fullMark: 100 },
+    { subject: "Resilience", A: 70, fullMark: 100 },
+    { subject: "Mindfulness", A: 85, fullMark: 100 },
   ]
 
   const correlationData = [
-    { factor: "Egzersiz", correlation: 0.72, impact: "Yüksek" },
-    { factor: "Uyku Kalitesi", correlation: 0.68, impact: "Yüksek" },
-    { factor: "Sosyal Etkileşim", correlation: 0.54, impact: "Orta" },
-    { factor: "İş Stresi", correlation: -0.61, impact: "Yüksek" },
-    { factor: "Ekran Süresi", correlation: -0.43, impact: "Orta" },
-    { factor: "Meditasyon", correlation: 0.59, impact: "Orta" },
+    { factor: "Exercise", correlation: 0.72, impact: "Yüksek" },
+    { factor: "Sleep Quality", correlation: 0.68, impact: "Yüksek" },
+    { factor: "Social Interaction", correlation: 0.54, impact: "Orta" },
+    { factor: "Work Stress", correlation: -0.61, impact: "Yüksek" },
+    { factor: "Screen Time", correlation: -0.43, impact: "Orta" },
+    { factor: "Meditation", correlation: 0.59, impact: "Orta" },
   ]
 
   const COLORS = ["#3B82F6", "#10B981", "#F59E0B", "#8B5CF6", "#EF4444", "#06B6D4"]
@@ -92,22 +92,22 @@ export default function AnalyticsPage() {
             </div>
             <nav className="hidden md:flex space-x-8">
               <Link href="/profile" className="text-gray-600 hover:text-blue-600 transition-colors">
-                Profil
+                Profile
               </Link>
               <Link href="/tests" className="text-gray-600 hover:text-blue-600 transition-colors">
-                Testler
+                Tests
               </Link>
               <Link href="/learn" className="text-gray-600 hover:text-blue-600 transition-colors">
-                Öğren
+                Learn
               </Link>
               <Link href="/discover" className="text-gray-600 hover:text-blue-600 transition-colors">
-                Keşfet
+                Discover
               </Link>
               <Link href="/recommendations" className="text-gray-600 hover:text-blue-600 transition-colors">
-                Öneriler
+                Recommendations
               </Link>
               <Link href="/analytics" className="text-blue-600 font-medium">
-                Analitik
+                Analytics
               </Link>
             </nav>
           </div>
@@ -119,17 +119,17 @@ export default function AnalyticsPage() {
         <div className="mb-8">
           <div className="flex justify-between items-start">
             <div>
-              <h2 className="text-3xl font-bold text-gray-900 mb-2">Analitik Paneli</h2>
-              <p className="text-gray-600">Psikolojik sağlığın ve ilerlemen hakkında detaylı içgörüler.</p>
+              <h2 className="text-3xl font-bold text-gray-900 mb-2">Analytics Dashboard</h2>
+              <p className="text-gray-600">Detailed insights about your psychological health and progress.</p>
             </div>
             <div className="flex space-x-2">
               <Button variant="outline" size="sm">
                 <Download className="h-4 w-4 mr-2" />
-                Dışa Aktar
+                Export
               </Button>
               <Button variant="outline" size="sm">
                 <Share className="h-4 w-4 mr-2" />
-                Paylaş
+                Share
               </Button>
             </div>
           </div>
@@ -139,24 +139,24 @@ export default function AnalyticsPage() {
         <div className="mb-6 flex flex-col sm:flex-row gap-4">
           <Select value={timeRange} onValueChange={setTimeRange}>
             <SelectTrigger className="w-full sm:w-48">
-              <SelectValue placeholder="Zaman aralığı seç" />
+              <SelectValue placeholder="Select time range" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="7d">Son 7 gün</SelectItem>
-              <SelectItem value="30d">Son 30 gün</SelectItem>
-              <SelectItem value="90d">Son 3 ay</SelectItem>
-              <SelectItem value="1y">Son yıl</SelectItem>
+              <SelectItem value="7d">Last 7 days</SelectItem>
+              <SelectItem value="30d">Last 30 days</SelectItem>
+              <SelectItem value="90d">Last 3 months</SelectItem>
+              <SelectItem value="1y">Last year</SelectItem>
             </SelectContent>
           </Select>
           <Select value={selectedMetric} onValueChange={setSelectedMetric}>
             <SelectTrigger className="w-full sm:w-48">
-              <SelectValue placeholder="Metrik seç" />
+              <SelectValue placeholder="Select metric" />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="all">Tüm Metrikler</SelectItem>
-              <SelectItem value="mood">Ruh Hali</SelectItem>
-              <SelectItem value="stress">Stres</SelectItem>
-              <SelectItem value="happiness">Mutluluk</SelectItem>
+              <SelectItem value="all">All Metrics</SelectItem>
+              <SelectItem value="mood">Mood</SelectItem>
+              <SelectItem value="stress">Stress</SelectItem>
+              <SelectItem value="happiness">Happiness</SelectItem>
             </SelectContent>
           </Select>
         </div>
@@ -168,13 +168,13 @@ export default function AnalyticsPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-2xl font-bold text-blue-600">4.2</p>
-                  <p className="text-sm text-gray-600">Ort. Ruh Hali</p>
+                  <p className="text-sm text-gray-600">Avg. Mood</p>
                 </div>
                 <TrendingUp className="h-8 w-8 text-blue-600" />
               </div>
               <div className="flex items-center mt-2">
                 <Badge variant="secondary" className="text-xs">
-                  +0.3 bu hafta
+                  +0.3 this week
                 </Badge>
               </div>
             </CardContent>
@@ -184,13 +184,13 @@ export default function AnalyticsPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-2xl font-bold text-green-600">78%</p>
-                  <p className="text-sm text-gray-600">Mutluluk</p>
+                  <p className="text-sm text-gray-600">Happiness</p>
                 </div>
                 <Target className="h-8 w-8 text-green-600" />
               </div>
               <div className="flex items-center mt-2">
                 <Badge variant="secondary" className="text-xs">
-                  +5% bu ay
+                  +5% this month
                 </Badge>
               </div>
             </CardContent>
@@ -200,13 +200,13 @@ export default function AnalyticsPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-2xl font-bold text-orange-600">52</p>
-                  <p className="text-sm text-gray-600">Stres Seviyesi</p>
+                  <p className="text-sm text-gray-600">Stress Level</p>
                 </div>
                 <BarChart3 className="h-8 w-8 text-orange-600" />
               </div>
               <div className="flex items-center mt-2">
                 <Badge variant="secondary" className="text-xs">
-                  -8 bu hafta
+                  -8 this week
                 </Badge>
               </div>
             </CardContent>
@@ -216,13 +216,13 @@ export default function AnalyticsPage() {
               <div className="flex items-center justify-between">
                 <div>
                   <p className="text-2xl font-bold text-purple-600">45</p>
-                  <p className="text-sm text-gray-600">Aktif Günler</p>
+                  <p className="text-sm text-gray-600">Active Days</p>
                 </div>
                 <Calendar className="h-8 w-8 text-purple-600" />
               </div>
               <div className="flex items-center mt-2">
                 <Badge variant="secondary" className="text-xs">
-                  Seri: 7 gün
+                  Streak: 7 days
                 </Badge>
               </div>
             </CardContent>
@@ -232,17 +232,17 @@ export default function AnalyticsPage() {
         {/* Charts Tabs */}
         <Tabs defaultValue="trends" className="space-y-6">
           <TabsList className="grid w-full grid-cols-4">
-            <TabsTrigger value="trends">Trendler</TabsTrigger>
-            <TabsTrigger value="tests">Test Sonuçları</TabsTrigger>
-            <TabsTrigger value="activity">Aktivite</TabsTrigger>
-            <TabsTrigger value="insights">İçgörüler</TabsTrigger>
+            <TabsTrigger value="trends">Trends</TabsTrigger>
+            <TabsTrigger value="tests">Test Results</TabsTrigger>
+            <TabsTrigger value="activity">Activity</TabsTrigger>
+            <TabsTrigger value="insights">Insights</TabsTrigger>
           </TabsList>
 
           <TabsContent value="trends" className="space-y-6">
             <Card>
               <CardHeader>
-                <CardTitle>Ruh Hali ve İyi Oluş Trendleri</CardTitle>
-                <CardDescription>Zaman içinde duygusal durumunu takip et</CardDescription>
+                <CardTitle>Mood and Wellbeing Trends</CardTitle>
+                <CardDescription>Track your emotional state over time</CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="h-80">
@@ -266,8 +266,8 @@ export default function AnalyticsPage() {
             <div className="grid md:grid-cols-2 gap-6">
               <Card>
                 <CardHeader>
-                  <CardTitle>Son Test Puanları</CardTitle>
-                  <CardDescription>En son değerlendirme sonuçların</CardDescription>
+                  <CardTitle>Latest Test Scores</CardTitle>
+                  <CardDescription>Your most recent assessment results</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="h-80">
@@ -286,8 +286,8 @@ export default function AnalyticsPage() {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Psikolojik Profil</CardTitle>
-                  <CardDescription>Farklı alanlardaki güçlü yönlerin</CardDescription>
+                  <CardTitle>Psychological Profile</CardTitle>
+                  <CardDescription>Your strengths in different areas</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="h-80">
@@ -309,8 +309,8 @@ export default function AnalyticsPage() {
             <div className="grid md:grid-cols-2 gap-6">
               <Card>
                 <CardHeader>
-                  <CardTitle>Aktivite Dağılımı</CardTitle>
-                  <CardDescription>Platformda zamanını nasıl geçiriyorsun</CardDescription>
+                  <CardTitle>Activity Distribution</CardTitle>
+                  <CardDescription>How you spend your time on the platform</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="h-80">
@@ -339,25 +339,27 @@ export default function AnalyticsPage() {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>Haftalık Aktivite</CardTitle>
-                  <CardDescription>Hafta boyunca katılım düzenin</CardDescription>
+                  <CardTitle>Weekly Activity</CardTitle>
+                  <CardDescription>Your engagement pattern throughout the week</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
-                    {["Pazartesi", "Salı", "Çarşamba", "Perşembe", "Cuma", "Cumartesi", "Pazar"].map((day, index) => {
-                      const activity = Math.floor(Math.random() * 100) + 20
-                      return (
-                        <div key={day} className="flex items-center justify-between">
-                          <span className="text-sm font-medium w-20">{day}</span>
-                          <div className="flex-1 mx-4">
-                            <div className="w-full bg-gray-200 rounded-full h-2">
-                              <div className="bg-blue-600 h-2 rounded-full" style={{ width: `${activity}%` }}></div>
+                    {["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"].map(
+                      (day, index) => {
+                        const activity = Math.floor(Math.random() * 100) + 20
+                        return (
+                          <div key={day} className="flex items-center justify-between">
+                            <span className="text-sm font-medium w-20">{day}</span>
+                            <div className="flex-1 mx-4">
+                              <div className="w-full bg-gray-200 rounded-full h-2">
+                                <div className="bg-blue-600 h-2 rounded-full" style={{ width: `${activity}%` }}></div>
+                              </div>
                             </div>
+                            <span className="text-sm text-gray-600 w-12">{activity}%</span>
                           </div>
-                          <span className="text-sm text-gray-600 w-12">{activity}%</span>
-                        </div>
-                      )
-                    })}
+                        )
+                      },
+                    )}
                   </div>
                 </CardContent>
               </Card>
@@ -368,8 +370,8 @@ export default function AnalyticsPage() {
             <div className="grid md:grid-cols-2 gap-6">
               <Card>
                 <CardHeader>
-                  <CardTitle>Korelasyon Analizi</CardTitle>
-                  <CardDescription>İyi oluşunu etkileyen faktörler</CardDescription>
+                  <CardTitle>Correlation Analysis</CardTitle>
+                  <CardDescription>Factors affecting your wellbeing</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
@@ -401,37 +403,37 @@ export default function AnalyticsPage() {
 
               <Card>
                 <CardHeader>
-                  <CardTitle>AI İçgörüleri</CardTitle>
-                  <CardDescription>Verilerine dayalı kişiselleştirilmiş öneriler</CardDescription>
+                  <CardTitle>AI Insights</CardTitle>
+                  <CardDescription>Personalized recommendations based on your data</CardDescription>
                 </CardHeader>
                 <CardContent>
                   <div className="space-y-4">
                     <div className="p-4 bg-blue-50 rounded-lg border border-blue-200">
-                      <h4 className="font-medium text-blue-800 mb-2">Ruh Hali Deseni</h4>
+                      <h4 className="font-medium text-blue-800 mb-2">Mood Pattern</h4>
                       <p className="text-sm text-blue-700">
-                        Ruh halin hafta sonları ve egzersiz seanslarından sonra iyileşme eğiliminde. Hafta içi daha
-                        fazla fiziksel aktivite planlamayı düşün.
+                        Your mood tends to improve on weekends and after exercise sessions. Consider planning more
+                        physical activity during weekdays.
                       </p>
                     </div>
                     <div className="p-4 bg-green-50 rounded-lg border border-green-200">
-                      <h4 className="font-medium text-green-800 mb-2">Stres Yönetimi</h4>
+                      <h4 className="font-medium text-green-800 mb-2">Stress Management</h4>
                       <p className="text-sm text-green-700">
-                        Farkındalık uygulamalarına başladığından beri stres seviyen %15 azaldı. Günlük meditasyona devam
-                        et.
+                        Your stress level has decreased by 15% since you started mindfulness practices. Continue with
+                        daily meditation.
                       </p>
                     </div>
                     <div className="p-4 bg-orange-50 rounded-lg border border-orange-200">
-                      <h4 className="font-medium text-orange-800 mb-2">Uyku Etkisi</h4>
+                      <h4 className="font-medium text-orange-800 mb-2">Sleep Impact</h4>
                       <p className="text-sm text-orange-700">
-                        Kötü uyku kalitesi yüksek stresle ilişkili. Genel sağlığın için uyku hijyenini iyileştirmeye
-                        odaklan.
+                        Poor sleep quality is associated with high stress. Focus on improving sleep hygiene for your
+                        overall health.
                       </p>
                     </div>
                     <div className="p-4 bg-purple-50 rounded-lg border border-purple-200">
-                      <h4 className="font-medium text-purple-800 mb-2">Öğrenme İlerlemesi</h4>
+                      <h4 className="font-medium text-purple-800 mb-2">Learning Progress</h4>
                       <p className="text-sm text-purple-700">
-                        Öğrenme modüllerinin %68'ini tamamladın. Duygusal zeka kursunu bitirmek EQ puanlarını
-                        artırabilir.
+                        You've completed 68% of learning modules. Finishing the emotional intelligence course could
+                        boost your EQ scores.
                       </p>
                     </div>
                   </div>

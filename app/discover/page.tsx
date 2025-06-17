@@ -2,372 +2,478 @@
 
 import { useState } from "react"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
 import { Input } from "@/components/ui/input"
-import { Progress } from "@/components/ui/progress"
-import { Brain, BookOpen, Play, Users, Heart, Lightbulb, Target, Search, Filter, Clock } from "lucide-react"
+import { Badge } from "@/components/ui/badge"
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { Header } from "@/components/layout/header"
+import {
+  Brain,
+  Search,
+  TrendingUp,
+  Star,
+  BookOpen,
+  Film,
+  Users,
+  Clock,
+  Heart,
+  Zap,
+  Target,
+  Play,
+  ChevronRight,
+} from "lucide-react"
 import Link from "next/link"
 
 export default function DiscoverPage() {
-  const [searchTerm, setSearchTerm] = useState("")
-  const [selectedCategory, setSelectedCategory] = useState("all")
+  const [searchQuery, setSearchQuery] = useState("")
+  const [activeTab, setActiveTab] = useState("trending")
 
-  const categories = [
-    { id: "all", name: "Tümü", count: 24 },
-    { id: "clinical", name: "Klinik Psikoloji", count: 8 },
-    { id: "social", name: "Sosyal Psikoloji", count: 6 },
-    { id: "cognitive", name: "Bilişsel Psikoloji", count: 5 },
-    { id: "developmental", name: "Gelişim Psikolojisi", count: 5 },
-  ]
-
-  const discoverContent = [
+  const trendingTopics = [
     {
-      id: "social-anxiety",
-      title: "Sosyal Kaygı ile Başa Çıkma",
-      description: "Sosyal ortamlarda yaşanan kaygıyı anlama ve yönetme teknikleri",
-      category: "clinical",
-      type: "Makale",
-      duration: "8 dakika",
-      difficulty: "Başlangıç",
-      icon: Users,
-      color: "text-blue-600",
-      bgColor: "bg-blue-50",
-      progress: 0,
-      content: "Sosyal kaygı, birçok insanın yaşadığı doğal bir durumdur...",
-    },
-    {
-      id: "memory-techniques",
-      title: "Hafıza Güçlendirme Teknikleri",
-      description: "Bilimsel olarak kanıtlanmış hafıza geliştirme yöntemleri",
-      category: "cognitive",
-      type: "İnteraktif",
-      duration: "12 dakika",
-      difficulty: "Orta",
+      title: "Cognitive Behavioral Therapy",
+      description: "Learn about CBT techniques and applications in daily life",
+      category: "Therapy",
+      popularity: 95,
       icon: Brain,
-      color: "text-purple-600",
-      bgColor: "bg-purple-50",
-      progress: 45,
-      content: "Hafıza sarayı tekniği antik Yunan'dan beri kullanılmaktadır...",
+      color: "bg-blue-500",
+      href: "/learn/daily-life",
     },
     {
-      id: "empathy-experience",
-      title: "Empati Deneyimi: Farklı Bakış Açıları",
-      description: "Başkalarının perspektifinden olaylara bakma becerisi geliştir",
-      category: "social",
-      type: "Simülasyon",
-      duration: "15 dakika",
-      difficulty: "Orta",
+      title: "Mindfulness & Meditation",
+      description: "Explore mindfulness practices for mental wellness and stress reduction",
+      category: "Wellness",
+      popularity: 88,
       icon: Heart,
-      color: "text-red-600",
-      bgColor: "bg-red-50",
-      progress: 0,
-      content: "Empati, başkalarının duygularını anlama ve hissetme yetisidir...",
+      color: "bg-green-500",
+      href: "/learn/daily-life",
     },
     {
-      id: "child-development",
-      title: "Çocuk Gelişimi: 0-6 Yaş Dönemi",
-      description: "Erken çocukluk dönemindeki kritik gelişim aşamaları",
-      category: "developmental",
-      type: "Video Serisi",
-      duration: "20 dakika",
-      difficulty: "İleri",
-      icon: Lightbulb,
-      color: "text-yellow-600",
-      bgColor: "bg-yellow-50",
-      progress: 100,
-      content: "Çocukluk döneminin ilk altı yılı, beyin gelişimi açısından kritiktir...",
+      title: "Positive Psychology",
+      description: "Discover the science of happiness and well-being",
+      category: "Research",
+      popularity: 82,
+      icon: Star,
+      color: "bg-yellow-500",
+      href: "/learn/daily-life",
     },
     {
-      id: "bias-hunter",
-      title: "Bias Avcısı: Bilişsel Hatalar",
-      description: "Günlük hayattaki düşünce hatalarını keşfet ve öğren",
-      category: "cognitive",
-      type: "Mini Oyun",
-      duration: "10 dakika",
-      difficulty: "Başlangıç",
+      title: "Stress Management",
+      description: "Effective strategies for managing daily stress and anxiety",
+      category: "Wellness",
+      popularity: 90,
       icon: Target,
-      color: "text-green-600",
-      bgColor: "bg-green-50",
-      progress: 75,
-      content: "Bilişsel önyargılar, karar verme süreçlerimizi etkileyen sistematik hatalardır...",
-    },
-    {
-      id: "stress-management",
-      title: "Stres Yönetimi: 5 Dakikada Rahatlama",
-      description: "Hızlı ve etkili stres azaltma teknikleri",
-      category: "clinical",
-      type: "Pratik Rehber",
-      duration: "5 dakika",
-      difficulty: "Başlangıç",
-      icon: Heart,
-      color: "text-pink-600",
-      bgColor: "bg-pink-50",
-      progress: 0,
-      content: "Stres, modern yaşamın kaçınılmaz bir parçasıdır...",
+      color: "bg-red-500",
+      href: "/learn/daily-life",
     },
   ]
 
-  const filteredContent = discoverContent.filter((content) => {
-    const matchesSearch =
-      content.title.toLowerCase().includes(searchTerm.toLowerCase()) ||
-      content.description.toLowerCase().includes(searchTerm.toLowerCase())
-    const matchesCategory = selectedCategory === "all" || content.category === selectedCategory
-    return matchesSearch && matchesCategory
-  })
+  const featuredContent = [
+    {
+      type: "book",
+      title: "Thinking, Fast and Slow",
+      author: "Daniel Kahneman",
+      description: "A groundbreaking tour of the mind and explains the two systems that drive the way we think.",
+      rating: 4.8,
+      category: "Cognitive Psychology",
+      image: "/placeholder.svg?height=200&width=150",
+      href: "/recommendations",
+    },
+    {
+      type: "movie",
+      title: "Inside Out",
+      author: "Pixar Animation",
+      description: "A journey into the mind of an 11-year-old girl and her emotions.",
+      rating: 4.9,
+      category: "Emotional Intelligence",
+      image: "/placeholder.svg?height=200&width=150",
+      href: "/recommendations",
+    },
+    {
+      type: "test",
+      title: "Stress Level Assessment",
+      author: "PsychWell Team",
+      description: "Evaluate your current stress levels and get personalized recommendations.",
+      rating: 4.7,
+      category: "Mental Health",
+      image: "/placeholder.svg?height=200&width=150",
+      href: "/tests/quick/stress-level",
+    },
+  ]
+
+  const psychologyAreas = [
+    {
+      name: "Clinical Psychology",
+      description: "Mental health assessment and treatment approaches",
+      testsCount: 8,
+      articlesCount: 24,
+      icon: Brain,
+      color: "from-blue-500 to-blue-600",
+      href: "/tests",
+    },
+    {
+      name: "Social Psychology",
+      description: "How people interact and influence each other",
+      testsCount: 5,
+      articlesCount: 18,
+      icon: Users,
+      color: "from-green-500 to-green-600",
+      href: "/learn/daily-life",
+    },
+    {
+      name: "Cognitive Psychology",
+      description: "Mental processes like memory and perception",
+      testsCount: 7,
+      articlesCount: 32,
+      icon: Zap,
+      color: "from-purple-500 to-purple-600",
+      href: "/games",
+    },
+    {
+      name: "Developmental Psychology",
+      description: "How people change throughout their lives",
+      testsCount: 4,
+      articlesCount: 15,
+      icon: TrendingUp,
+      color: "from-orange-500 to-orange-600",
+      href: "/learn/daily-life",
+    },
+  ]
 
   const quickTests = [
     {
-      id: "mood-check",
-      title: "Hızlı Ruh Hali Testi",
-      description: "2 dakikada günlük ruh halini değerlendir",
-      duration: "2 dakika",
-      questions: 5,
+      title: "Quick Mood Check",
+      description: "Assess your current emotional state",
+      duration: "2 min",
+      href: "/tests/quick/mood-check",
     },
     {
-      id: "stress-level",
-      title: "Stres Seviyesi Ölçümü",
-      description: "Mevcut stres seviyeni hızlıca belirle",
-      duration: "3 dakika",
-      questions: 8,
+      title: "Stress Level",
+      description: "Measure your stress levels",
+      duration: "3 min",
+      href: "/tests/quick/stress-level",
     },
     {
-      id: "focus-test",
-      title: "Dikkat ve Odaklanma Testi",
-      description: "Konsantrasyon yeteneğini test et",
-      duration: "5 dakika",
-      questions: 10,
+      title: "Focus Test",
+      description: "Test your concentration ability",
+      duration: "5 min",
+      href: "/tests/quick/focus-test",
+    },
+  ]
+
+  const recentlyAdded = [
+    {
+      title: "The Power of Now",
+      type: "Book",
+      addedDate: "2 days ago",
+      category: "Mindfulness",
+      rating: 4.6,
+      href: "/recommendations",
+    },
+    {
+      title: "A Beautiful Mind",
+      type: "Movie",
+      addedDate: "3 days ago",
+      category: "Mental Health",
+      rating: 4.8,
+      href: "/recommendations",
+    },
+    {
+      title: "Anxiety Assessment Quiz",
+      type: "Test",
+      addedDate: "1 week ago",
+      category: "Mental Health",
+      rating: 4.5,
+      href: "/tests",
+    },
+    {
+      title: "Memory Palace Game",
+      type: "Game",
+      addedDate: "1 week ago",
+      category: "Cognitive Training",
+      rating: 4.7,
+      href: "/games",
     },
   ]
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-purple-50">
-      {/* Header */}
-      <header className="bg-white shadow-sm border-b">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-2">
-              <Link href="/" className="flex items-center space-x-2">
-                <Brain className="h-8 w-8 text-blue-600" />
-                <h1 className="text-2xl font-bold text-gray-900">PsychWell</h1>
-              </Link>
-            </div>
-            <nav className="hidden md:flex space-x-8">
-              <Link href="/profile" className="text-gray-600 hover:text-blue-600 transition-colors">
-                Profil
-              </Link>
-              <Link href="/tests" className="text-gray-600 hover:text-blue-600 transition-colors">
-                Testler
-              </Link>
-              <Link href="/learn" className="text-gray-600 hover:text-blue-600 transition-colors">
-                Öğren
-              </Link>
-              <Link href="/discover" className="text-blue-600 font-medium">
-                Keşfet
-              </Link>
-              <Link href="/recommendations" className="text-gray-600 hover:text-blue-600 transition-colors">
-                Öneriler
-              </Link>
-              <Link href="/analytics" className="text-gray-600 hover:text-blue-600 transition-colors">
-                Analitik
-              </Link>
-            </nav>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen bg-gradient-to-br from-indigo-100 via-purple-50 to-pink-100">
+      <Header />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         {/* Page Header */}
-        <div className="mb-8">
-          <h2 className="text-3xl font-bold text-gray-900 mb-2">Psikoloji Dünyasını Keşfet</h2>
-          <p className="text-gray-600">
-            İnteraktif içerikler, simülasyonlar ve mini oyunlarla psikoloji bilgini derinleştir.
-          </p>
+        <div className="mb-8 text-center">
+          <h2 className="text-4xl font-bold bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent mb-2">
+            Discover Psychology
+          </h2>
+          <p className="text-gray-600 text-lg">Explore the fascinating world of psychology and mental wellness</p>
         </div>
 
-        {/* Search and Filter */}
-        <div className="mb-6 space-y-4">
-          <div className="flex flex-col sm:flex-row gap-4">
-            <div className="relative flex-1">
-              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 h-4 w-4 text-gray-400" />
+        {/* Search Bar */}
+        <Card className="mb-8 border-indigo-200 shadow-lg bg-gradient-to-r from-indigo-50 to-purple-50">
+          <CardContent className="p-6">
+            <div className="relative">
+              <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 h-5 w-5" />
               <Input
-                placeholder="İçerik ara..."
-                value={searchTerm}
-                onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10"
+                placeholder="Search for psychology topics, tests, books, or movies..."
+                value={searchQuery}
+                onChange={(e) => setSearchQuery(e.target.value)}
+                className="pl-10 py-3 text-lg border-gray-300 focus:border-purple-500 bg-white"
               />
             </div>
-            <Button variant="outline" size="sm">
-              <Filter className="h-4 w-4 mr-2" />
-              Filtrele
-            </Button>
-          </div>
+          </CardContent>
+        </Card>
 
-          <div className="flex flex-wrap gap-2">
-            {categories.map((category) => (
-              <Button
-                key={category.id}
-                variant={selectedCategory === category.id ? "default" : "outline"}
-                size="sm"
-                onClick={() => setSelectedCategory(category.id)}
-                className="flex items-center space-x-2"
-              >
-                <span>{category.name}</span>
-                <Badge variant="secondary" className="ml-1">
-                  {category.count}
-                </Badge>
-              </Button>
-            ))}
-          </div>
-        </div>
+        <Tabs value={activeTab} onValueChange={setActiveTab} className="space-y-8">
+          <TabsList className="grid w-full grid-cols-4 bg-white border border-purple-200 shadow-sm">
+            <TabsTrigger
+              value="trending"
+              className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-500 data-[state=active]:to-blue-500 data-[state=active]:text-white"
+            >
+              Trending
+            </TabsTrigger>
+            <TabsTrigger
+              value="areas"
+              className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-500 data-[state=active]:to-blue-500 data-[state=active]:text-white"
+            >
+              Psychology Areas
+            </TabsTrigger>
+            <TabsTrigger
+              value="featured"
+              className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-500 data-[state=active]:to-blue-500 data-[state=active]:text-white"
+            >
+              Featured Content
+            </TabsTrigger>
+            <TabsTrigger
+              value="recent"
+              className="data-[state=active]:bg-gradient-to-r data-[state=active]:from-purple-500 data-[state=active]:to-blue-500 data-[state=active]:text-white"
+            >
+              Recently Added
+            </TabsTrigger>
+          </TabsList>
 
-        {/* Quick Tests Section */}
-        <div className="mb-8">
-          <h3 className="text-2xl font-bold text-gray-900 mb-6">Hızlı Mini Testler</h3>
-          <div className="grid md:grid-cols-3 gap-6">
-            {quickTests.map((test) => (
-              <Card key={test.id} className="hover:shadow-lg transition-shadow cursor-pointer">
-                <CardHeader>
-                  <CardTitle className="text-lg">{test.title}</CardTitle>
-                  <CardDescription>{test.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-3">
-                    <div className="flex items-center justify-between text-sm text-gray-600">
-                      <div className="flex items-center space-x-2">
-                        <Clock className="h-4 w-4" />
-                        <span>{test.duration}</span>
-                      </div>
-                      <span>{test.questions} soru</span>
-                    </div>
-                    <Link href={`/tests/quick/${test.id}`}>
-                      <Button className="w-full">
-                        <Play className="h-4 w-4 mr-2" />
-                        Teste Başla
-                      </Button>
-                    </Link>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-
-        {/* Main Content Grid */}
-        <div className="mb-8">
-          <h3 className="text-2xl font-bold text-gray-900 mb-6">Keşfet ve Öğren</h3>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredContent.map((content) => (
-              <Card key={content.id} className="hover:shadow-lg transition-shadow">
-                <CardHeader>
-                  <div className={`w-12 h-12 ${content.bgColor} rounded-lg flex items-center justify-center mb-3`}>
-                    <content.icon className={`h-6 w-6 ${content.color}`} />
-                  </div>
-                  <div className="flex items-center justify-between mb-2">
-                    <Badge variant="outline">{content.type}</Badge>
-                    <Badge
-                      variant={
-                        content.difficulty === "Başlangıç"
-                          ? "default"
-                          : content.difficulty === "Orta"
-                            ? "secondary"
-                            : "destructive"
-                      }
-                    >
-                      {content.difficulty}
-                    </Badge>
-                  </div>
-                  <CardTitle className="text-lg">{content.title}</CardTitle>
-                  <CardDescription>{content.description}</CardDescription>
-                </CardHeader>
-                <CardContent>
-                  <div className="space-y-4">
-                    <div className="flex items-center justify-between text-sm text-gray-600">
-                      <div className="flex items-center space-x-2">
-                        <Clock className="h-4 w-4" />
-                        <span>{content.duration}</span>
-                      </div>
-                      <Badge variant="secondary">{content.category}</Badge>
-                    </div>
-
-                    {content.progress > 0 && (
-                      <div className="space-y-2">
-                        <div className="flex justify-between text-sm">
-                          <span>İlerleme</span>
-                          <span>{content.progress}%</span>
-                        </div>
-                        <Progress value={content.progress} className="h-2" />
-                      </div>
-                    )}
-
-                    <Link href={`/discover/${content.id}`}>
-                      <Button className="w-full">
-                        {content.progress === 0 ? (
-                          <>
-                            <Play className="h-4 w-4 mr-2" />
-                            Başla
-                          </>
-                        ) : content.progress === 100 ? (
-                          <>
-                            <BookOpen className="h-4 w-4 mr-2" />
-                            Tekrar İncele
-                          </>
-                        ) : (
-                          <>
-                            <Play className="h-4 w-4 mr-2" />
-                            Devam Et
-                          </>
-                        )}
-                      </Button>
-                    </Link>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
-        </div>
-
-        {/* Featured Simulations */}
-        <div className="mb-8">
-          <h3 className="text-2xl font-bold text-gray-900 mb-6">Öne Çıkan Simülasyonlar</h3>
-          <div className="grid md:grid-cols-2 gap-6">
-            <Card className="bg-gradient-to-r from-blue-50 to-purple-50 border-blue-200">
+          {/* Trending Topics */}
+          <TabsContent value="trending" className="space-y-6">
+            <Card className="border-yellow-200 shadow-lg bg-gradient-to-r from-yellow-50 to-orange-50">
               <CardHeader>
-                <CardTitle className="flex items-center space-x-2">
-                  <Users className="h-5 w-5 text-blue-600" />
-                  <span>Sosyal Etkileşim Simülatörü</span>
+                <CardTitle className="flex items-center space-x-2 text-orange-700">
+                  <TrendingUp className="h-5 w-5" />
+                  <span>Trending Psychology Topics</span>
                 </CardTitle>
-                <CardDescription>
-                  Farklı sosyal durumları deneyimle ve tepki verme becerilerini geliştir.
+                <CardDescription className="text-orange-600">Most popular topics this week</CardDescription>
+              </CardHeader>
+              <CardContent className="p-6">
+                <div className="grid md:grid-cols-2 gap-6">
+                  {trendingTopics.map((topic, index) => (
+                    <Link key={index} href={topic.href}>
+                      <div className="group p-4 border-2 border-gray-200 rounded-xl hover:border-purple-300 hover:shadow-lg transition-all cursor-pointer bg-white/70">
+                        <div className="flex items-start space-x-4">
+                          <div className={`p-3 rounded-lg ${topic.color} shadow-md`}>
+                            <topic.icon className="h-6 w-6 text-white" />
+                          </div>
+                          <div className="flex-1">
+                            <div className="flex items-center justify-between mb-2">
+                              <h3 className="font-semibold text-gray-900 group-hover:text-purple-700 transition-colors">
+                                {topic.title}
+                              </h3>
+                              <ChevronRight className="h-4 w-4 text-gray-400 group-hover:text-purple-600" />
+                            </div>
+                            <p className="text-sm text-gray-600 mb-3">{topic.description}</p>
+                            <div className="flex items-center justify-between">
+                              <Badge variant="outline" className="bg-white">
+                                {topic.category}
+                              </Badge>
+                              <div className="flex items-center space-x-2">
+                                <div className="text-sm text-gray-500">Popularity:</div>
+                                <div className="text-sm font-medium text-green-600">{topic.popularity}%</div>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+
+            {/* Quick Tests Section */}
+            <Card className="border-blue-200 shadow-lg bg-gradient-to-r from-blue-50 to-indigo-50">
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2 text-blue-700">
+                  <Brain className="h-5 w-5" />
+                  <span>Quick Tests</span>
+                </CardTitle>
+                <CardDescription className="text-blue-600">Fast assessments you can take right now</CardDescription>
+              </CardHeader>
+              <CardContent className="p-6">
+                <div className="grid md:grid-cols-3 gap-4">
+                  {quickTests.map((test, index) => (
+                    <Link key={index} href={test.href}>
+                      <div className="p-4 border border-blue-200 rounded-lg hover:bg-blue-50 transition-colors cursor-pointer bg-white/70">
+                        <h4 className="font-medium text-blue-900 mb-1">{test.title}</h4>
+                        <p className="text-sm text-blue-700 mb-2">{test.description}</p>
+                        <div className="flex items-center justify-between">
+                          <span className="text-xs text-blue-600">{test.duration}</span>
+                          <ChevronRight className="h-3 w-3 text-blue-500" />
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Psychology Areas */}
+          <TabsContent value="areas" className="space-y-6">
+            <Card className="border-blue-200 shadow-lg bg-gradient-to-r from-blue-50 to-indigo-50">
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2 text-blue-700">
+                  <Brain className="h-5 w-5" />
+                  <span>Psychology Areas</span>
+                </CardTitle>
+                <CardDescription className="text-blue-600">Explore different branches of psychology</CardDescription>
+              </CardHeader>
+              <CardContent className="p-6">
+                <div className="grid md:grid-cols-2 gap-6">
+                  {psychologyAreas.map((area, index) => (
+                    <Link key={index} href={area.href}>
+                      <div className="group p-6 border-2 border-gray-200 rounded-xl hover:border-blue-300 hover:shadow-lg transition-all cursor-pointer bg-white/70">
+                        <div className="flex items-start space-x-4">
+                          <div className={`p-3 rounded-lg bg-gradient-to-r ${area.color} shadow-md`}>
+                            <area.icon className="h-6 w-6 text-white" />
+                          </div>
+                          <div className="flex-1">
+                            <div className="flex items-center justify-between mb-2">
+                              <h3 className="font-semibold text-gray-900 group-hover:text-blue-700 transition-colors">
+                                {area.name}
+                              </h3>
+                              <ChevronRight className="h-4 w-4 text-gray-400 group-hover:text-blue-600" />
+                            </div>
+                            <p className="text-sm text-gray-600 mb-3">{area.description}</p>
+                            <div className="flex items-center space-x-4">
+                              <div className="flex items-center space-x-1">
+                                <Brain className="h-4 w-4 text-blue-500" />
+                                <span className="text-sm text-gray-600">{area.testsCount} tests</span>
+                              </div>
+                              <div className="flex items-center space-x-1">
+                                <BookOpen className="h-4 w-4 text-green-500" />
+                                <span className="text-sm text-gray-600">{area.articlesCount} articles</span>
+                              </div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </CardContent>
+            </Card>
+          </TabsContent>
+
+          {/* Featured Content */}
+          <TabsContent value="featured" className="space-y-6">
+            <Card className="border-purple-200 shadow-lg bg-gradient-to-r from-purple-50 to-pink-50">
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2 text-purple-700">
+                  <Star className="h-5 w-5" />
+                  <span>Featured Content</span>
+                </CardTitle>
+                <CardDescription className="text-purple-600">
+                  Hand-picked recommendations from our experts
                 </CardDescription>
               </CardHeader>
-              <CardContent>
-                <Link href="/simulations/social-interaction">
-                  <Button variant="outline" className="w-full">
-                    Simülasyonu Başlat
-                  </Button>
-                </Link>
+              <CardContent className="p-6">
+                <div className="grid md:grid-cols-3 gap-6">
+                  {featuredContent.map((content, index) => (
+                    <Link key={index} href={content.href}>
+                      <div className="group border-2 border-gray-200 rounded-xl hover:border-purple-300 hover:shadow-lg transition-all cursor-pointer overflow-hidden bg-white">
+                        <div className="aspect-[3/4] bg-gray-100 relative">
+                          <img
+                            src={content.image || "/placeholder.svg"}
+                            alt={content.title}
+                            className="w-full h-full object-cover"
+                          />
+                          <div className="absolute top-2 right-2">
+                            <Badge className="bg-white/90 text-gray-700">
+                              {content.type === "book" && <BookOpen className="h-3 w-3 mr-1" />}
+                              {content.type === "movie" && <Film className="h-3 w-3 mr-1" />}
+                              {content.type === "test" && <Brain className="h-3 w-3 mr-1" />}
+                              {content.type}
+                            </Badge>
+                          </div>
+                        </div>
+                        <div className="p-4">
+                          <h3 className="font-semibold text-gray-900 group-hover:text-purple-700 transition-colors">
+                            {content.title}
+                          </h3>
+                          <p className="text-sm text-gray-600 mt-1">{content.author}</p>
+                          <p className="text-xs text-gray-500 mt-2 line-clamp-2">{content.description}</p>
+                          <div className="flex items-center justify-between mt-3">
+                            <Badge variant="outline" className="text-xs">
+                              {content.category}
+                            </Badge>
+                            <div className="flex items-center space-x-1">
+                              <Star className="h-3 w-3 text-yellow-500 fill-current" />
+                              <span className="text-sm font-medium">{content.rating}</span>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
               </CardContent>
             </Card>
+          </TabsContent>
 
-            <Card className="bg-gradient-to-r from-green-50 to-blue-50 border-green-200">
+          {/* Recently Added */}
+          <TabsContent value="recent" className="space-y-6">
+            <Card className="border-green-200 shadow-lg bg-gradient-to-r from-green-50 to-emerald-50">
               <CardHeader>
-                <CardTitle className="flex items-center space-x-2">
-                  <Brain className="h-5 w-5 text-green-600" />
-                  <span>Karar Verme Laboratuvarı</span>
+                <CardTitle className="flex items-center space-x-2 text-green-700">
+                  <Clock className="h-5 w-5" />
+                  <span>Recently Added</span>
                 </CardTitle>
-                <CardDescription>Farklı senaryolarda karar verme süreçlerini analiz et ve iyileştir.</CardDescription>
+                <CardDescription className="text-green-600">Latest additions to our psychology library</CardDescription>
               </CardHeader>
-              <CardContent>
-                <Link href="/simulations/decision-making">
-                  <Button variant="outline" className="w-full">
-                    Laboratuvara Gir
-                  </Button>
-                </Link>
+              <CardContent className="p-6">
+                <div className="space-y-4">
+                  {recentlyAdded.map((item, index) => (
+                    <Link key={index} href={item.href}>
+                      <div className="flex items-center justify-between p-4 border border-gray-200 rounded-lg hover:bg-white/70 transition-colors cursor-pointer bg-white/50">
+                        <div className="flex items-center space-x-4">
+                          <div className="p-2 bg-gray-100 rounded-lg">
+                            {item.type === "Book" && <BookOpen className="h-5 w-5 text-green-600" />}
+                            {item.type === "Movie" && <Film className="h-5 w-5 text-purple-600" />}
+                            {item.type === "Test" && <Brain className="h-5 w-5 text-blue-600" />}
+                            {item.type === "Game" && <Play className="h-5 w-5 text-orange-600" />}
+                          </div>
+                          <div>
+                            <h4 className="font-medium text-gray-900">{item.title}</h4>
+                            <div className="flex items-center space-x-3 mt-1">
+                              <Badge variant="outline" className="text-xs">
+                                {item.type}
+                              </Badge>
+                              <span className="text-xs text-gray-500">{item.category}</span>
+                              <span className="text-xs text-gray-500">{item.addedDate}</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="flex items-center space-x-3">
+                          <div className="flex items-center space-x-1">
+                            <Star className="h-4 w-4 text-yellow-500 fill-current" />
+                            <span className="text-sm font-medium">{item.rating}</span>
+                          </div>
+                          <ChevronRight className="h-4 w-4 text-gray-400" />
+                        </div>
+                      </div>
+                    </Link>
+                  ))}
+                </div>
               </CardContent>
             </Card>
-          </div>
-        </div>
+          </TabsContent>
+        </Tabs>
       </main>
     </div>
   )
